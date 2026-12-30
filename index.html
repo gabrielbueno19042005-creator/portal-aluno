@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Portal Aluno" />
+  <title>Portal do Aluno — Vida Acadêmica</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" data-field="institutionShort">UniNova</span>
+          <span class="brand-sub">Portal do Aluno</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="home" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Início</span>
+        </button>
+        <button class="nav-item" data-view="disciplinas" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>Disciplinas</span>
+        </button>
+        <button class="nav-item" data-view="boletim" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Boletim</span>
+        </button>
+        <button class="nav-item" data-view="carteirinha" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M5 16c.6-1.8 2-2.5 3-2.5s2.4.7 3 2.5"/></svg>
+          <span>Carteira Estudantil</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-profile-card" data-open-profile type="button" title="Editar dados do aluno">
+          <div class="avatar avatar-sm" data-avatar>GB</div>
+          <div class="sidebar-profile-info">
+            <strong data-field="name">Gabriel Bueno</strong>
+            <span data-field="ra">RA 2024.08421-9</span>
+          </div>
+          <svg class="edit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="mobile-brand">
+            <div class="brand-mark brand-mark-sm" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div>
+              <span class="topbar-title" id="pageTitle">Início</span>
+              <span class="topbar-subtitle" data-field="semesterBadge">2026/2 • 4º Semestre</span>
+            </div>
+          </div>
+          <div class="desktop-heading">
+            <h1 id="desktopPageTitle">Visão Geral</h1>
+            <p id="desktopPageSubtitle">Acompanhe seu desempenho acadêmico e sua rotina na faculdade</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="offline-pill hidden" id="offlineBadge" title="Rodando localmente sem internet">
+            <span class="offline-dot"></span>
+            Offline
+          </span>
+          <button class="install-pill-btn hidden" id="installAppBtn" type="button" title="Instalar aplicativo no celular">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Instalar</span>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button class="icon-btn" data-open-profile type="button" aria-label="Editar perfil do aluno" title="Personalizar dados do aluno">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="content">
+        <!-- VIEW 1: INÍCIO (DASHBOARD) -->
+        <section class="view active" id="view-home" aria-labelledby="desktopPageTitle">
+          <!-- Student Hero Banner -->
+          <div class="hero-card">
+            <div class="hero-bg-pattern" aria-hidden="true"></div>
+            <div class="hero-top">
+              <div class="hero-student">
+                <div class="avatar avatar-lg" data-avatar>GB</div>
+                <div class="hero-info">
+                  <div class="status-pill-row">
+                    <span class="status-pill status-active">
+                      <span class="pulse-dot"></span>
+                      Matrícula Ativa
+                    </span>
+                    <span class="mono-chip" data-field="ra">RA 2024.08421-9</span>
+                  </div>
+                  <h2 class="hero-name" data-field="name">Gabriel Bueno</h2>
+                  <p class="hero-course" data-field="course">Análise e Desenvolvimento de Sistemas</p>
+                </div>
+              </div>
+              <button class="btn-glass" data-goto="carteirinha" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M5 16c.6-1.8 2-2.5 3-2.5s2.4.7 3 2.5"/></svg>
+                <span>Abrir Carteirinha</span>
+              </button>
+            </div>
+
+            <div class="hero-meta-grid">
+              <div class="hero-meta-item">
+                <span class="meta-label">Instituição</span>
+                <strong data-field="institution">Centro Universitário UniNova</strong>
+              </div>
+              <div class="hero-meta-item">
+                <span class="meta-label">Período Atual</span>
+                <strong data-field="period">4º Semestre • 2026/2</strong>
+              </div>
+              <div class="hero-meta-item">
+                <span class="meta-label">Turno / Turma</span>
+                <strong data-field="shift">Noturno • Turma ADS-4B</strong>
+              </div>
+              <div class="hero-meta-item">
+                <span class="meta-label">Campus</span>
+                <strong data-field="campus">Campus Central • Bloco B</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Stats Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Coeficiente (CR)</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value mono" id="kpiCr">8,9</strong>
+                  <span class="kpi-trend positive">+0,3</span>
+                </div>
+                <span class="kpi-sub">Desempenho excelente</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Frequência Geral</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value mono" id="kpiFreq">94%</strong>
+                  <span class="kpi-trend positive">Regular</span>
+                </div>
+                <span class="kpi-sub">Mínimo exigido: 75%</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Conclusão do Curso</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value mono" id="kpiProgress">65%</strong>
+                </div>
+                <div class="mini-progress">
+                  <div class="mini-progress-bar" style="width: 65%"></div>
+                </div>
+                <span class="kpi-sub">1.300h de 2.000h cumpridas</span>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-icon kpi-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="kpi-body">
+                <span class="kpi-label">Disciplinas Ativas</span>
+                <div class="kpi-value-row">
+                  <strong class="kpi-value mono" id="kpiActiveCount">5</strong>
+                  <span class="kpi-trend neutral">380h</span>
+                </div>
+                <span class="kpi-sub">Semestre atual em curso</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Quick Shortcuts (Mobile friendly) -->
+          <div class="quick-actions-row">
+            <button class="quick-action" data-goto="disciplinas" type="button">
+              <span class="qa-icon qa-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </span>
+              <span>Disciplinas</span>
+            </button>
+            <button class="quick-action" data-goto="boletim" type="button">
+              <span class="qa-icon qa-emerald">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <span>Boletim</span>
+            </button>
+            <button class="quick-action" data-goto="carteirinha" type="button">
+              <span class="qa-icon qa-violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/></svg>
+              </span>
+              <span>Carteirinha</span>
+            </button>
+            <button class="quick-action" data-open-profile type="button">
+              <span class="qa-icon qa-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+              </span>
+              <span>Meus Dados</span>
+            </button>
+          </div>
+
+          <!-- Two-Column Dashboard Widgets -->
+          <div class="dashboard-grid">
+            <!-- Next Classes -->
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Próximas Aulas</h3>
+                  <p>Grade de hoje e amanhã</p>
+                </div>
+                <button class="link-btn" data-goto="disciplinas" type="button">Ver grade →</button>
+              </div>
+              <div class="timeline-list" id="homeClassesList"></div>
+            </section>
+
+            <!-- Deadlines & Notices -->
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Calendário e Avisos</h3>
+                  <p>Entregas, provas e comunicados</p>
+                </div>
+                <span class="badge badge-info">4 itens</span>
+              </div>
+              <div class="notices-list" id="homeNoticesList"></div>
+            </section>
+          </div>
+        </section>
+
+        <!-- VIEW 2: DISCIPLINAS -->
+        <section class="view" id="view-disciplinas" aria-label="Disciplinas do curso">
+          <div class="section-toolbar">
+            <div class="segmented-control" role="tablist" aria-label="Modo de exibição de disciplinas">
+              <button class="seg-btn active" data-disc-mode="cards" type="button" role="tab" aria-selected="true">Minhas Disciplinas</button>
+              <button class="seg-btn" data-disc-mode="schedule" type="button" role="tab" aria-selected="false">Grade Semanal</button>
+            </div>
+
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="subjectSearch" placeholder="Buscar disciplina ou professor..." autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="filter-chips" id="subjectFilters">
+            <button class="chip active" data-filter="all" type="button">Todas</button>
+            <button class="chip" data-filter="cursando" type="button">Cursando</button>
+            <button class="chip" data-filter="aprovado" type="button">Concluídas</button>
+            <button class="chip" data-filter="atencao" type="button">Atenção</button>
+          </div>
+
+          <!-- Cards Mode -->
+          <div class="subjects-grid" id="subjectsGrid"></div>
+
+          <!-- Schedule Mode -->
+          <div class="schedule-container hidden" id="scheduleContainer"></div>
+        </section>
+
+        <!-- VIEW 3: BOLETIM -->
+        <section class="view" id="view-boletim" aria-label="Boletim escolar">
+          <div class="boletim-header-bar">
+            <div class="select-group">
+              <label for="semesterSelect">Período Letivo</label>
+              <select id="semesterSelect" class="styled-select">
+                <option value="2026-2">2026/2 — 4º Semestre (Atual)</option>
+                <option value="2026-1">2026/1 — 3º Semestre</option>
+                <option value="2025-2">2025/2 — 2º Semestre</option>
+                <option value="2025-1">2025/1 — 1º Semestre</option>
+              </select>
+            </div>
+
+            <button class="btn-outline no-print" id="printBoletimBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Imprimir / PDF</span>
+            </button>
+          </div>
+
+          <!-- Print-only Official Header -->
+          <div class="print-only-header">
+            <strong data-field="institution">Centro Universitário UniNova</strong> — Boletim Acadêmico Oficial<br />
+            Aluno: <span data-field="name">Gabriel Bueno</span> | <span data-field="ra">RA 2024.08421-9</span> | Curso: <span data-field="course">Análise e Desenvolvimento de Sistemas</span>
+          </div>
+
+          <!-- Boletim Summary Strip -->
+          <div class="boletim-summary" id="boletimSummary"></div>
+
+          <!-- Performance Visual Chart -->
+          <section class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Desempenho por Disciplina</h3>
+                <p>Comparativo das médias no período selecionado (nota mínima para aprovação: 6,0)</p>
+              </div>
+            </div>
+            <div class="bar-chart" id="boletimChart"></div>
+          </section>
+
+          <!-- Desktop Table + Mobile Cards -->
+          <section class="panel boletim-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Detalhamento de Notas e Faltas</h3>
+                <p>Fórmula padrão: Média = (P1 × 0,4) + (P2 × 0,4) + (Ativ. × 0,2)</p>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="table-wrap desktop-only">
+              <table class="grades-table">
+                <thead>
+                  <tr>
+                    <th>Disciplina</th>
+                    <th class="num">P1</th>
+                    <th class="num">P2</th>
+                    <th class="num">Ativ.</th>
+                    <th class="num">Média</th>
+                    <th class="num">Faltas</th>
+                    <th class="num">Freq.</th>
+                    <th>Situação</th>
+                  </tr>
+                </thead>
+                <tbody id="boletimTableBody"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile Stacked Grade Cards -->
+            <div class="mobile-grades-list mobile-only" id="boletimMobileList"></div>
+          </section>
+        </section>
+
+        <!-- VIEW 4: CARTEIRA ESTUDANTIL -->
+        <section class="view" id="view-carteirinha" aria-label="Carteira estudantil digital">
+          <div class="id-page-layout">
+            <!-- Left: Interactive 3D Student ID Card -->
+            <div class="id-stage-column">
+              <div class="id-card-perspective" id="idCardContainer">
+                <div class="id-card-inner" id="idCardInner">
+                  <!-- FRONT -->
+                  <div class="id-card-face id-card-front">
+                    <div class="id-holo-sheen" aria-hidden="true"></div>
+                    <div class="id-front-header">
+                      <div class="id-brand">
+                        <div class="id-crest">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                          </svg>
+                        </div>
+                        <div>
+                          <span class="id-inst-name" data-field="institution">Centro Universitário UniNova</span>
+                          <span class="id-doc-type">CARTEIRA DE IDENTIFICAÇÃO ESTUDANTIL</span>
+                        </div>
+                      </div>
+                      <span class="id-valid-badge" data-field="cieBadge">CIE 2026</span>
+                    </div>
+
+                    <div class="id-front-body">
+                      <div class="id-photo-box" data-avatar>GB</div>
+                      <div class="id-student-data">
+                        <div class="id-field-block">
+                          <span class="id-lbl">ESTUDANTE</span>
+                          <strong class="id-val-lg" data-field="name">Gabriel Bueno</strong>
+                        </div>
+                        <div class="id-field-block">
+                          <span class="id-lbl">CURSO</span>
+                          <strong class="id-val" data-field="course">Análise e Desenvolvimento de Sistemas</strong>
+                        </div>
+                        <div class="id-two-col">
+                          <div class="id-field-block">
+                            <span class="id-lbl">PERÍODO</span>
+                            <strong class="id-val" data-field="periodShort">4º Semestre</strong>
+                          </div>
+                          <div class="id-field-block">
+                            <span class="id-lbl">TURNO</span>
+                            <strong class="id-val" data-field="shiftShort">Noturno</strong>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="id-front-footer">
+                      <div class="id-footer-item">
+                        <span class="id-lbl">MATRÍCULA (RA)</span>
+                        <span class="id-mono" data-field="raClean">2024.08421-9</span>
+                      </div>
+                      <div class="id-footer-item">
+                        <span class="id-lbl">CPF</span>
+                        <span class="id-mono" data-field="cpf">***.482.198-**</span>
+                      </div>
+                      <div class="id-footer-item">
+                        <span class="id-lbl">VALIDADE</span>
+                        <span class="id-mono" data-field="validity">03/2027</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- BACK -->
+                  <div class="id-card-face id-card-back">
+                    <div class="id-mag-stripe" aria-hidden="true"></div>
+                    <div class="id-back-content">
+                      <div class="id-qr-column">
+                        <div class="qr-box" id="studentQrCode" aria-label="QR Code de validação estudantil"></div>
+                        <span class="qr-caption">Escaneie para validar</span>
+                      </div>
+                      <div class="id-back-info">
+                        <div class="id-field-block">
+                          <span class="id-lbl">CÓDIGO DE USO / VALIDAÇÃO</span>
+                          <strong class="id-code-highlight mono" id="validationCode">UNV-2026-8421-9X</strong>
+                        </div>
+                        <div class="id-field-block">
+                          <span class="id-lbl">CAMPUS / UNIDADE</span>
+                          <strong class="id-val" data-field="campus">Campus Central • Bloco B</strong>
+                        </div>
+                        <div class="id-field-block">
+                          <span class="id-lbl">DATA DE NASCIMENTO</span>
+                          <strong class="id-val mono" data-field="birthDate">14/05/2003</strong>
+                        </div>
+                        <p class="id-legal-note">
+                          Documento válido em todo o território nacional para comprovação de vínculo acadêmico e direito à meia-entrada conforme Lei Federal nº 12.933/2013.
+                        </p>
+                      </div>
+                    </div>
+                    <div class="id-barcode-strip" id="studentBarcode" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="id-hint">Toque no cartão ou use o botão abaixo para virar frente e verso</p>
+
+              <!-- Action Buttons -->
+              <div class="id-actions-bar">
+                <button class="btn-primary" id="flipCardBtn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                  <span>Virar Cartão</span>
+                </button>
+                <button class="btn-outline" id="fullscreenIdBtn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                  <span>Apresentar</span>
+                </button>
+                <button class="btn-outline" id="copyCodeBtn" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copiar Código</span>
+                </button>
+                <button class="btn-outline" data-open-profile type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                  <span>Editar Foto/Dados</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Benefits & Validation Details -->
+            <div class="id-details-column">
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Status da Carteirinha</h3>
+                    <p>Autenticação digital em tempo real</p>
+                  </div>
+                  <span class="badge badge-success">Ativa e Válida</span>
+                </div>
+                <ul class="info-list">
+                  <li>
+                    <span>Data de nascimento</span>
+                    <strong class="mono" data-field="birthDate">14/05/2003</strong>
+                  </li>
+                  <li>
+                    <span>Validade do documento</span>
+                    <strong class="mono" data-field="validity">03/2027</strong>
+                  </li>
+                  <li>
+                    <span>Acesso às catracas do campus</span>
+                    <strong class="text-success">Liberado (QR / NFC)</strong>
+                  </li>
+                  <li>
+                    <span>Benefício Meia-Entrada (Lei 12.933)</span>
+                    <strong class="text-success">Elegível</strong>
+                  </li>
+                  <li>
+                    <span>Chave de verificação</span>
+                    <strong class="mono">UNV-2026-8421-9X</strong>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Onde utilizar</h3>
+                    <p>Benefícios incluídos na versão digital</p>
+                  </div>
+                </div>
+                <div class="benefits-grid">
+                  <div class="benefit-item">
+                    <span class="benefit-dot dot-blue"></span>
+                    <div>
+                      <strong>Catracas e Biblioteca</strong>
+                      <p>Aproxime o QR Code do verso na entrada do campus e para empréstimos.</p>
+                    </div>
+                  </div>
+                  <div class="benefit-item">
+                    <span class="benefit-dot dot-violet"></span>
+                    <div>
+                      <strong>Cinemas, Shows e Cultura</strong>
+                      <p>50% de desconto em eventos culturais, teatros e salas de cinema.</p>
+                    </div>
+                  </div>
+                  <div class="benefit-item">
+                    <span class="benefit-dot dot-emerald"></span>
+                    <div>
+                      <strong>Transporte e Convênios</strong>
+                      <p>Comprovante oficial de vínculo estudantil atualizado para recadastramento.</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegação mobile">
+      <button class="bottom-nav-item active" data-view="home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="bottom-nav-item" data-view="disciplinas" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Disciplinas</span>
+      </button>
+      <button class="bottom-nav-item" data-view="boletim" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Boletim</span>
+      </button>
+      <button class="bottom-nav-item" data-view="carteirinha" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M14 9h4"/><path d="M14 13h4"/><path d="M5 16c.6-1.8 2-2.5 3-2.5s2.4.7 3 2.5"/></svg>
+        <span>Carteirinha</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: DETALHES DA DISCIPLINA -->
+  <div class="modal-backdrop hidden" id="subjectModal" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <span class="mono-tag" id="subjectModalCode">ADS-401</span>
+          <h3 id="subjectModalTitle">Nome da Disciplina</h3>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="subjectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: PERSONALIZAR DADOS DO ALUNO -->
+  <div class="modal-backdrop hidden" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="editProfileTitle">Personalizar Dados do Aluno</h3>
+          <p class="modal-sub">Atualize suas informações e foto para a carteirinha e o portal</p>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="Fechar">✕</button>
+      </div>
+      <form class="modal-body profile-form" id="profileForm">
+        <div class="photo-upload-row">
+          <div class="avatar avatar-lg" id="formAvatarPreview">GB</div>
+          <div>
+            <label class="btn-outline btn-sm" for="photoInput">Escolher foto</label>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+            <p class="field-help">Fica salva apenas no seu navegador</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="inputName">Nome Completo</label>
+            <input type="text" id="inputName" required />
+          </div>
+          <div class="form-group full">
+            <label for="inputInstitution">Instituição / Faculdade</label>
+            <input type="text" id="inputInstitution" required />
+          </div>
+          <div class="form-group full">
+            <label for="inputCourse">Curso</label>
+            <input type="text" id="inputCourse" required />
+          </div>
+          <div class="form-group">
+            <label for="inputPeriod">Período (Semestre)</label>
+            <select id="inputPeriod">
+              <option value="1º Semestre">1º Semestre</option>
+              <option value="2º Semestre">2º Semestre</option>
+              <option value="3º Semestre">3º Semestre</option>
+              <option value="4º Semestre">4º Semestre</option>
+              <option value="5º Semestre">5º Semestre</option>
+              <option value="6º Semestre">6º Semestre</option>
+              <option value="7º Semestre">7º Semestre</option>
+              <option value="8º Semestre">8º Semestre</option>
+              <option value="9º Semestre">9º Semestre</option>
+              <option value="10º Semestre">10º Semestre</option>
+              <option value="11º Semestre">11º Semestre</option>
+              <option value="12º Semestre">12º Semestre</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputTerm">Semestre Letivo</label>
+            <input type="text" id="inputTerm" list="termOptions" placeholder="Ex: 2026/2" required />
+            <datalist id="termOptions">
+              <option value="2025/1"></option>
+              <option value="2025/2"></option>
+              <option value="2026/1"></option>
+              <option value="2026/2"></option>
+              <option value="2027/1"></option>
+              <option value="2027/2"></option>
+            </datalist>
+          </div>
+          <div class="form-group">
+            <label for="inputShift">Turno</label>
+            <select id="inputShift">
+              <option value="Matutino">Matutino</option>
+              <option value="Vespertino">Vespertino</option>
+              <option value="Noturno">Noturno</option>
+              <option value="Integral">Integral</option>
+              <option value="EAD">EAD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inputBirthDate">Data de Nascimento</label>
+            <input type="date" id="inputBirthDate" required />
+          </div>
+          <div class="form-group">
+            <label for="inputRa">RA / Matrícula</label>
+            <input type="text" id="inputRa" required />
+          </div>
+          <div class="form-group">
+            <label for="inputCampus">Campus</label>
+            <input type="text" id="inputCampus" required />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-ghost" id="resetProfileBtn" type="button">Restaurar padrão</button>
+          <button class="btn-primary" type="submit">Salvar alterações</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: APRESENTAÇÃO EM TELA CHEIA DA CARTEIRINHA -->
+  <div class="modal-backdrop hidden fullscreen-backdrop" id="idFullscreenModal" role="dialog" aria-modal="true" aria-label="Carteirinha em modo apresentação">
+    <div class="fullscreen-sheet">
+      <div class="fullscreen-top">
+        <span class="badge badge-success">● Validação Ativa</span>
+        <button class="modal-close" data-close-modal type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="fullscreen-card-preview" id="fullscreenCardSlot"></div>
+      <div class="fullscreen-qr-block">
+        <div class="qr-box qr-box-lg" id="fullscreenQrCode"></div>
+        <p class="mono" id="fullscreenValidationCode">UNV-2026-8421-9X</p>
+        <small>Apresente este QR Code na catraca ou bilheteria</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTRUÇÕES DE INSTALAÇÃO NO IPHONE (iOS) -->
+  <div class="modal-backdrop hidden" id="iosInstallModal" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 id="iosInstallTitle">Instalar no iPhone (Offline)</h3>
+          <p class="modal-sub">Adicione à Tela de Início para rodar sem internet</p>
+        </div>
+        <button class="modal-close" data-close-modal type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <ol class="ios-steps-list">
+          <li>Toque no botão <strong>Compartilhar</strong> (ícone de quadrado com seta para cima) na barra inferior do Safari.</li>
+          <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+          <li>Toque em <strong>Adicionar</strong> no canto superior direito.</li>
+        </ol>
+        <p class="detail-text" style="margin-top:12px;">Depois disso, o <strong>Portal Aluno</strong> abre em tela cheia direto do ícone e funciona normalmente sem internet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
